@@ -1,12 +1,15 @@
-"""Entry for make.fun contest: Your Phone at 3%: A One-Line Comedy Contest."""
+"""Print the contest title and the original entry from entry.txt."""
 
-ENTRY = 'My phone hit 3% and I became a monk instantly: no maps, no music, just me and my thoughts. Unfortunately.'
+from pathlib import Path
+
+TITLE = "Your Phone at 3%"
 
 
 def main() -> None:
-    print("Your Phone at 3%")
-    print("-" * 16)
-    print(ENTRY)
+    entry = Path(__file__).with_name("entry.txt").read_bytes()
+    print(TITLE)
+    print("-" * len(TITLE))
+    print(entry.decode("utf-8"), end="")
 
 
 if __name__ == "__main__":
