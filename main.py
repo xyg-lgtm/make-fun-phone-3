@@ -4,6 +4,8 @@ ENTRY = 'My phone hit 3% and I became a monk instantly: no maps, no music, just 
 
 
 def main() -> None:
+    print("Your Phone at 3%")
+    print("-" * 16)
     print(ENTRY)
 
 
