@@ -1,15 +1,18 @@
-"""Print the contest title and the original entry from entry.txt."""
-
 from pathlib import Path
 
-TITLE = "Your Phone at 3%"
 
+def main():
+    entry = Path(__file__).with_name("entry.txt").read_text(encoding="utf-8")
+    print("Your Phone at 3%: A One-Line Comedy Contest")
+    print("A brief retreat courtesy of Low Power Mode")
+    print(entry, end="")
 
-def main() -> None:
-    entry = Path(__file__).with_name("entry.txt").read_bytes()
-    print(TITLE)
-    print("-" * len(TITLE))
-    print(entry.decode("utf-8"), end="")
+    output = Path("/output/entry.txt")
+    try:
+        output.parent.mkdir(parents=True, exist_ok=True)
+        output.write_text(entry, encoding="utf-8")
+    except OSError as error:
+        print(f"Warning: Could not write {output}: {error}")
 
 
 if __name__ == "__main__":
